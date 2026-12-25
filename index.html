@@ -1585,6 +1585,185 @@ leva([['alavanca', 'ala', 1, [
 DESAFIOS.push({ id: 'sacrificio', nome: 'Um pelos outros', txt: 'Barco, incêndio, antídoto. Só um lado se salva.', ids: ['ala23', 'ala24', 'ala32', 'ala26', 'ala37'] }, { id: 'trilhos', nome: 'Mão na alavanca', txt: 'Cinco de um lado. Quem está do outro?', ids: ['ala1', 'ala4', 'ala9', 'ala10', 'ala18'] });
 </script>
 <script>
+// Sexta leva: quatro temas novos e mais alavanca. Usa a função leva(), definida em mais3.js.
+// Acrescente sempre no fim de cada bloco, nunca no meio: as respostas e os saves estão presos aos números.
+CATS.espaco = ['Espaço sideral', 'M12 3c4 3 5 7 5 11H7c0-4 1-8 5-11zM7 12l-3 4v3l4-2M17 12l3 4v3l-4-2M12 8.500v.01M10 18v3M14 18v3'];
+CATS.telas = ['Filmes, séries e música', 'M4 6h16v13H4zM8 6 6 10M13 6l-2 4M18 6l-2 4M4 10h16M11 13l4 2-4 2z'];
+CATS.jogos = ['Esportes e jogos', 'M7 4h10v5a5 5 0 0 1-10 0zM7 5H4c0 3 1 5 3.500 5M17 5h3c0 3-1 5-3.500 5M12 14v4M8 20h8M9.500 18h5'];
+CATS.segredos = ['Segredos e confissões', 'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3M12 14.500v2'];
+
+leva([
+  ['espaco', 'esp', 1, [
+    ['E se você pudesse morar num destes planetas, com tudo adaptado?', 'A mudança é na semana que vem.', 'Marte|R1|49', 'Saturno|E-1 L.5|42', 'Mercúrio|R1 E-.5|9'],
+    ['E se a primeira mensagem de alienígenas fosse uma piada?', 'Ninguém na Terra entendeu.', 'Rio por educação|O1|44', 'Peço que expliquem|E1|56'],
+    ['E se a gravidade diminuísse pela metade todo domingo?', 'O almoço de família fica no teto.', 'Domingo perfeito|L1 R1|74', 'Amarro o frango|E1 L-.5|26'],
+    ['E se você ganhasse uma estrela de verdade, com escritura e tudo?', 'Ela precisa de manutenção a cada mil anos.', 'Cuido dela|L-.5 O.5|58', 'Vendo a um milionário|E1 O-.5|42'],
+    ['E se um asteroide fosse cair e só você soubesse?', 'Faltam 48 horas. Ninguém acreditaria fácil.', 'Conto para o mundo|O1 R.5|57', 'Aproveito com a família|E-1|43'],
+    ['E se sua nave tivesse combustível para uma única direção?', 'Voltar para casa ou ver o que ninguém viu.', 'Volto para casa|L-1 E-.5|72', 'Sigo em frente|L1 R1|28'],
+    ['E se um planeta inteiro escolhesse você como representante da Terra?', 'O discurso é amanhã, com tradução simultânea.', 'Falo de comida|L1 E-.5|38', 'Falo de paz|O1|47', 'Mando um vídeo de gatos|L1|15'],
+    ['E se você acordasse sozinho numa estação espacial?', 'O café ainda está quente.', 'Procuro os outros|O.5 R.5|67', 'Tomo o café primeiro|L1 E.5|33'],
+    ['E se a Terra ganhasse uma segunda lua?', 'Você escolhe a cor.', 'Lilás|E-1 L.5|45', 'Dourada|R.5|39', 'Igual à primeira|L-1|16'],
+    ['E se um alienígena pedisse para passar as férias na sua casa?', 'Ele come plástico e adora novela.', 'Arrumo o quarto|O1 R1|69', 'Indico um hotel|R-1|31'],
+    ['E se seu voto decidisse o nome do próximo planeta descoberto?', 'Ele é pequeno, azul e muito bonito.', 'Nome de uma pessoa amada|E-1|37', 'Nome sério de ciência|E1 L-.5|28', 'Planetinha|L1|35'],
+    ['E se um buraco negro engolisse só as coisas que você não quer mais?', 'Ele flutua no quintal, bem comportado.', 'Começo pela papelada|E1|61', 'Tenho medo de tropeçar|R-1|39'],
+    ['E se você tivesse que ensinar um alienígena a ser humano em uma aula?', 'Ele anota tudo com quatro mãos.', 'Ensino a abraçar|E-1 O.5|52', 'Ensino a fazer fila|L-1 E1|48'],
+    ['E se uma viagem ao centro da galáxia levasse 30 anos seus e um dia dos outros?', 'Você volta e ninguém envelheceu.', 'Vou|R1 L1|18', 'Não vou|E1 L-1|82'],
+    ['E se todo mundo pudesse ver a Terra do espaço uma vez na vida?', 'A viagem dura uma hora.', 'Vou com quem amo|E-1|79', 'Vou sozinho, em silêncio|L1|21'],
+    ['E se o som do Sol pudesse ser ouvido daqui?', 'Um zumbido baixo, o dia todo.', 'Acabaria me ninando|E-1 L.5|46', 'Me mudaria para a sombra|R-1|54'],
+    ['E se você encontrasse uma bota humana em outro planeta?', 'Fomos os primeiros a chegar. Ou não.', 'Procuro a outra bota|R1 E.5|78', 'Escondo a descoberta|R-1 O-.5|22'],
+    ['E se os alienígenas quisessem levar uma única coisa da Terra?', 'Eles deixam você escolher.', 'Uma receita de bolo|E-1|41', 'Uma música|E-1 L.5|44', 'O trânsito|L1|15'],
+    ['E se sua próxima viagem de ônibus fosse até um anel de Saturno?', 'Quatro paradas, com lanche.', 'Quero a janela|L1 E-1|86', 'Espero o relato dos outros|R-1|14'],
+    ['E se o universo tivesse um botão de reiniciar?', 'Está escrito "só em último caso".', 'Protejo o botão|O1 L-1|88', 'Fico tentado|R1 L.5|12'],
+    ['E se um robô explorador se despedisse de você antes de ficar sem bateria?', 'Ele passou quinze anos sozinho em Marte.', 'Canto para ele|E-1 O1|64', 'Agradeço pelos dados|E1|36'],
+    ['E se os astronautas do futuro só pudessem levar um cheiro da Terra?', 'O frasco é pequeno.', 'Chuva no chão seco|E-1|57', 'Café passado|L-.5|31', 'Mar|L.5|12'],
+    ['E se existisse outra Terra igual, com um outro você?', 'Ele também está olhando para o céu agora.', 'Aceno|E-1 L.5|71', 'Quero saber quem é melhor|O-1 R.5|29'],
+    ['E se você fosse o primeiro a pisar num planeta novo?', 'O mundo inteiro espera sua frase.', 'Uma frase histórica|E1 L-.5|59', '"Alguém trouxe lanche?"|L1 R.5|41'],
+    ['E se um cometa trouxesse de volta uma coisa perdida a cada passagem?', 'Ele passa hoje à noite.', 'Um objeto querido|E-1|34', 'Uma amizade|E-1 O.5|66'],
+    ['E se morar na Lua fosse barato, mas sem nenhum som do lado de fora?', 'A vista da janela é a Terra.', 'Assino o contrato|L1 R.5|36', 'Preciso de passarinhos|L-1 E-1|64'],
+    ['E se as estrelas pudessem escutar um pedido por noite, de uma pessoa só?', 'Hoje a vez é sua.', 'Peço por alguém|O1 E-1|62', 'Peço por mim|O-1|38'],
+    ['E se uma nave aceitasse só pessoas com medo de voar?', 'Dizem que são as mais cuidadosas.', 'Embarco tremendo|R1|53', 'Fico no chão|R-1|47'],
+    ['E se você tivesse que escolher um tripulante para uma missão de dez anos?', 'A cabine é bem pequena.', 'Um bom ouvinte|E-1 O.5|48', 'Um bom mecânico|E1|40', 'Um bom contador de piadas|L1|12'],
+    ['E se descobríssemos que somos o reality show favorito de outra galáxia?', 'A temporada foi renovada.', 'Capricho nas cenas|L1 R1|63', 'Fecho as cortinas|R-1|37'],
+  ]],
+  ['telas', 'cin', 1, [
+    ['E se você tivesse que viver no último filme que assistiu?', 'Por um mês, como figurante.', 'Já estou fazendo as malas|L1 R1|52', 'Que filme ruim para isso|R-1|48'],
+    ['E se toda cena triste da sua vida ganhasse chuva e piano?', 'O pianista já está a postos.', 'Choro com estilo|E-1 L.5|66', 'Isso só pioraria|E1|34'],
+    ['E se você pudesse mudar o final de um filme clássico?', 'Todo mundo vai achar que sempre foi assim.', 'Salvo o personagem|E-1 O.5|67', 'Deixo mais surpreendente|R1|33'],
+    ['E se sua série favorita voltasse com o elenco todo trocado?', 'O roteiro é excelente.', 'Dou uma chance|R1 E.5|51', 'Finjo que não existe|L-1 E-.5|49'],
+    ['E se você só pudesse ouvir músicas de uma década?', 'Para o resto da vida.', 'Anos 80|L-.5|34', 'Anos 2000|E-1|46', 'Anos 2020|R.5|20'],
+    ['E se um diretor quisesse filmar seu dia de hoje?', 'Sem mudar nada.', 'Daria um belo curta|L1|32', 'O público dormiria|E1|68'],
+    ['E se você acordasse como o vilão de um desenho animado?', 'Seu plano começa às nove.', 'Sigo o plano|R1 O-1|47', 'Peço demissão|O1|53'],
+    ['E se todos os filmes tivessem um intervalo com dança?', 'Obrigatória para a plateia.', 'Compro na primeira fila|L1 R1|42', 'Vou ao banheiro|R-1|58'],
+    ['E se sua vida tivesse que ganhar uma continuação?', 'O estúdio quer três filmes.', 'O segundo é o melhor|R1|55', 'Um só já basta|L-.5|45'],
+    ['E se você pudesse ver um show de um artista que já morreu?', 'Uma noite, na primeira fila.', 'Pago qualquer preço|R1 E-1|71', 'Prefiro lembrar nos discos|L-1|29'],
+    ['E se o narrador da sua vida começasse a exagerar?', '"E então, bravamente, abriu a geladeira."', 'Peço que continue|L1 E-1|85', 'Demito o narrador|E1|15'],
+    ['E se toda música que você cantasse no chuveiro fosse gravada?', 'O álbum sai na sexta.', 'Capricho hoje|R1 L1|39', 'Passo a tomar banho calado|R-1|61'],
+    ['E se você tivesse que escolher um gênero para o resto da sua vida?', 'Tudo passa a acontecer nesse estilo.', 'Romance|E-1|31', 'Comédia|L1|56', 'Suspense|R1|13'],
+    ['E se um personagem querido saísse da tela pedindo para morar com você?', 'Ele não sabe usar o fogão.', 'O sofá é dele|O1 R.5|75', 'Devolvo à história|L-1 E1|25'],
+    ['E se todo trailer contasse o final do filme?', 'Virou lei no mundo todo.', 'Assisto mesmo assim|E1|29', 'Fecho os olhos nos trailers|E-1 L.5|71'],
+    ['E se seu filme favorito fosse refeito com cachorros no elenco?', 'O protagonista é um vira-lata muito expressivo.', 'Ganha todos os prêmios|L1 E-1|91', 'Prefiro o original|L-1|9'],
+    ['E se você pudesse tirar uma única música do mundo?', 'Ela some da memória de todos.', 'Sei exatamente qual|R1 O-.5|73', 'Nenhuma merece isso|O1|27'],
+    ['E se um ator famoso pedisse para passar uma semana sendo você?', 'É pesquisa para um papel.', 'Entrego o crachá|L1 R1|64', 'Ele não aguentaria|E1|36'],
+    ['E se você tivesse que dublar um personagem para sempre?', 'Sua voz passa a ser a dele.', 'Um herói sério|L-1|23', 'Um bicho maluco|L1 R.5|77'],
+    ['E se a trilha sonora do seu dia avisasse quando algo ruim fosse acontecer?', 'Os violinos começaram.', 'Volto para a cama|R-1|56', 'Encaro com drama|R1|44'],
+    ['E se o cinema só passasse filmes sem nenhum diálogo?', 'As expressões ficaram incríveis.', 'Eu iria toda semana|E-1 L.5|24', 'Uma vez por curiosidade|E.5|76'],
+    ['E se você ganhasse um instrumento que toca sozinho o que você sente?', 'Ele não sabe guardar segredo.', 'Levo para todo lado|R1 E-1|38', 'Deixo em casa|R-1|62'],
+    ['E se um coral seguisse você cantando o que acabou de acontecer?', '"Eeeele perdeu o ôôônibus."', 'Canto junto|L1|72', 'Corro deles|R-1|28'],
+    ['E se todas as novelas do mundo tivessem o mesmo último capítulo?', 'Você escreve esse capítulo.', 'Todos se casam|L-1 E-1|21', 'Todos se perdoam|O1|37', 'Tudo era um sonho|L1 R1|42'],
+    ['E se você entrasse num musical e fosse o único que não sabe a letra?', 'A coreografia já começou.', 'Invento os passos|R1 L1|76', 'Viro poste do cenário|R-1 E.5|24'],
+    ['E se um crítico de cinema avaliasse cada decisão sua?', 'Hoje você tirou três estrelas.', 'Leio as críticas|E1|43', 'Quem é ele para falar?|L1|57'],
+    ['E se seu herói de infância precisasse da sua ajuda numa cena?', 'Falta um minuto para a explosão.', 'Corro para ajudar|O1 R1|90', 'Assisto daqui|R-1|10'],
+    ['E se todo filme de terror tivesse alguém sensato no grupo?', 'O filme dura doze minutos.', 'Finalmente|E1|58', 'Perdeu a graça|R1 E-.5|42'],
+    ['E se você tivesse que trocar seu gosto musical com o da sua mãe?', 'Por um ano, sem desconto.', 'Topo, ela tem bom gosto|L-1 E-1|54', 'Coitada dela|L1|46'],
+    ['E se os créditos finais da sua vida pudessem ter uma dedicatória?', 'Cabe uma linha.', 'Para minha família|E-1 L-1|61', 'Para quem duvidou|O-1 R.5|22', 'Para quem está lendo|O1 L.5|17'],
+  ]],
+  ['jogos', 'jog', 1, [
+    ['E se a final do campeonato fosse decidida por você, no pênalti?', 'Você nunca jogou bem. O estádio está em silêncio.', 'Bato no canto|E.5 R.5|56', 'Chuto forte no meio|R1|32', 'Finjo lesão|R-1|12'],
+    ['E se todo esporte passasse a ser jogado de olhos fechados?', 'Inclusive natação e boliche.', 'Fico bem melhor|L1 R1|31', 'Fico na torcida|R-1|69'],
+    ['E se você ganhasse sempre, mas nunca pudesse comemorar?', 'Nem um sorrisinho.', 'Quero ganhar|E1 O-.5|37', 'Quero comemorar|E-1 L.5|63'],
+    ['E se seu maior rival se machucasse antes da grande final?', 'Dá para adiar o jogo, mas só se você aceitar.', 'Aceito adiar|O1|68', 'Jogo e venço|O-1 E.5|32'],
+    ['E se o xadrez tivesse uma peça nova, inventada por você?', 'Ela se move de um jeito único.', 'O gato, que vai aonde quer|L1|65', 'A ponte, que protege|O.5 E1|35'],
+    ['E se seu time do coração tivesse que mudar de cor?', 'O sorteio saiu: rosa e marrom.', 'Compro a camisa nova|L.5 E-.5|62', 'Uso a antiga para sempre|L-1|38'],
+    ['E se você pudesse ser o melhor do mundo num esporte por um dia?', 'No dia seguinte, volta tudo ao normal.', 'Futebol|E-1|53', 'Surfe|L1 R.5|29', 'Ginástica|R1|18'],
+    ['E se perder no jogo de cartas significasse contar uma vergonha?', 'Você está com cartas péssimas.', 'Blefo até o fim|R1|64', 'Desisto e conto|E.5 O.5|36'],
+    ['E se uma partida de pega-pega nunca tivesse terminado?', 'Seu amigo de escola está atrás de você.', 'Corro, 20 anos depois|L1 E-1|82', 'Peço trégua|E1|18'],
+    ['E se o juiz pedisse sua opinião sobre um lance contra o seu time?', 'Foi pênalti, e você viu.', 'Digo que foi|O1 L-.5|41', 'Digo que não vi|O-1|59'],
+    ['E se você acordasse dentro de um jogo de tabuleiro?', 'O dado acabou de rolar: seis.', 'Ando as seis casas|L-1|57', 'Fujo do tabuleiro|L1 R1|43'],
+    ['E se todos os treinos fossem trocados por uma única noite de sono?', 'Você acorda em forma.', 'Durmo já|E1|92', 'Gosto de treinar|L-1 E-.5|8'],
+    ['E se seu personagem do videogame pudesse controlar você por um dia?', 'Ele passou anos fazendo o que você mandava.', 'É justo|O1 R1|59', 'Escondo o controle|R-1 O-1|41'],
+    ['E se uma olimpíada premiasse tarefas de casa?', 'Você já está inscrito.', 'Lavar louça|E1|38', 'Dobrar lençol de elástico|R1|14', 'Achar o controle remoto|L1|48'],
+    ['E se você só pudesse jogar videogame com seus pais?', 'Eles perguntam toda hora qual botão aperta.', 'Diversão garantida|O1 E-1|73', 'Leio um livro|L.5 O-.5|27'],
+    ['E se o esconde-esconde virasse esporte olímpico?', 'Ninguém achou o campeão da última edição.', 'Quero me esconder|R-.5 L.5|66', 'Quero procurar|R.5 E1|34'],
+    ['E se toda torcida só pudesse gritar elogios ao adversário?', 'O estádio está confuso.', 'O jogo ficaria melhor|O1|48', 'Perderia a emoção|E-1 L-.5|52'],
+    ['E se você achasse um código de trapaça para a vida real?', 'Escolha um. Ele funciona uma vez por mês.', 'Vida extra|R-1|36', 'Dinheiro infinito por um dia|E1 O-.5|53', 'Atravessar paredes|L1 R1|11'],
+    ['E se seu melhor lance da vida não tivesse sido filmado?', 'Só um cachorro viu.', 'Conto assim mesmo|E-1 L.5|83', 'Tento repetir|R1 L-.5|17'],
+    ['E se você tivesse que correr uma maratona vestido de abacaxi?', 'É por uma boa causa.', 'Corro inteira|O1 R1|58', 'Doo e fico no sofá|E1|42'],
+    ['E se todo jogo online mostrasse o rosto de quem está perdendo?', 'Ao vivo, para todos.', 'Jogo sorrindo|L1 R.5|34', 'Volto ao dominó|R-1|66'],
+    ['E se uma criança de seis anos desafiasse você para um jogo e estivesse perdendo?', 'O lábio dela começou a tremer.', 'Deixo ganhar|O1 E-1|76', 'Ensino a perder|E1 L-.5|24'],
+    ['E se o prêmio do campeonato fosse escolher uma regra para o mundo?', 'Vale por um ano.', 'Soneca obrigatória|L.5 R-1|55', 'Falta grave para buzina|E.5|45'],
+    ['E se você fosse o goleiro e a bola viesse em forma de galinha?', 'Ela está em ótima velocidade.', 'Agarro com carinho|E-1 O1|70', 'Saio da frente|R-1|30'],
+    ['E se seu recorde pessoal fosse batido por sua avó?', 'Ela diz que foi sorte.', 'Peço aulas a ela|O1 L.5|80', 'Treino escondido|O-1 R.5|20'],
+    ['E se o quebra-cabeça que você monta há meses tivesse uma peça de outro jogo?', 'Faltava justamente uma.', 'Encaixo assim mesmo|L1|47', 'Começo a procurar|L-1 E.5|53'],
+    ['E se todos os times do mundo sorteassem jogadores na plateia?', 'Saiu o número da sua cadeira.', 'Entro em campo|R1 L1|61', 'Troco de cadeira|R-1|39'],
+    ['E se a vitória só valesse quando os dois lados se divertissem?', 'O placar mostra os sorrisos.', 'Faz todo sentido|O1 E-1|60', 'Não é competição|O-1 E.5|40'],
+    ['E se uma partida de damas decidisse quem lava a louça por um ano?', 'Seu adversário nunca perdeu.', 'Aceito o desafio|R1|46', 'Lavo sem reclamar|R-1 L-1|54'],
+    ['E se você pudesse assistir a qualquer jogo da história no banco de reservas?', 'Com uniforme e tudo.', 'Uma vitória inesquecível|E-1|67', 'Uma derrota, para avisar|O.5 R1|33'],
+  ]],
+  ['segredos', 'seg', 1, [
+    ['E se todos os seus segredos fossem contados a uma única pessoa?', 'Você escolhe quem.', 'Meu melhor amigo|E-1|52', 'Um desconhecido|L1|37', 'Alguém da família|L-1|11'],
+    ['E se você descobrisse um segredo que mudaria a imagem de alguém querido?', 'A pessoa não sabe que você sabe.', 'Pergunto com calma|E.5 R.5|54', 'Guardo comigo|R-1 O.5|46'],
+    ['E se confessar algo antigo tirasse um peso seu, mas passasse para outra pessoa?', 'Ela nunca desconfiou de nada.', 'Confesso|E.5 R1|34', 'Carrego sozinho|O1|66'],
+    ['E se seu diário fosse publicado com outro nome na capa?', 'Virou o livro mais vendido do ano.', 'Digo que é meu|R1 O-1|41', 'Leio as críticas escondido|R-1 L.5|59'],
+    ['E se um amigo contasse um segredo seu sem querer?', 'Ele está arrependido e pálido.', 'Perdoo, mas não conto mais|E1|69', 'Perdoo e conto outro|O1 E-1|14', 'Fico um mês sem falar|O-1|17'],
+    ['E se você pudesse saber um segredo de qualquer pessoa, mas ela saberia um seu?', 'A troca é automática.', 'Faço a troca|R1|39', 'Deixo quieto|R-1|61'],
+    ['E se uma confissão de amor antiga sua fosse encontrada hoje?', 'A pessoa está lendo neste momento.', 'Torço por uma resposta|E-1 R.5|48', 'Digo que é de outra pessoa|R-1|52'],
+    ['E se todo segredo guardado virasse uma pedrinha no seu bolso?', 'Seu casaco anda pesado.', 'Esvazio com um amigo|E-1 O.5|57', 'Compro bolsos maiores|L.5 R-1|43'],
+    ['E se a sua família tivesse um segredo que todos sabem, menos você?', 'O silêncio no jantar foi estranho.', 'Pergunto na mesa|R1|55', 'Investigo aos poucos|E1 R-.5|45'],
+    ['E se você tivesse mentido na infância e outra criança tivesse levado a culpa?', 'Vocês se reencontraram hoje.', 'Conto e peço desculpas|O1|71', 'Pago o café e não digo por quê|E.5 R-1|29'],
+    ['E se um telefone ligasse para quem mais precisa ouvir a sua verdade?', 'Está chamando.', 'Espero atenderem|R1 E-1|50', 'Desligo|R-1|50'],
+    ['E se seu maior arrependimento fosse a melhor coisa que aconteceu para outra pessoa?', 'Ela nunca soube que foi você.', 'Fico em paz|O1|78', 'Ainda dói|E-1 O-.5|22'],
+    ['E se você achasse uma carta de desculpas que alguém nunca teve coragem de enviar?', 'Ela é para você.', 'Procuro a pessoa|O1 R.5|65', 'Guardo e perdoo em silêncio|L.5 R-.5|35'],
+    ['E se uma cabine permitisse contar qualquer coisa sem consequência?', 'Ninguém ouve. Nada é gravado.', 'Entro agora|E-1|63', 'Não tenho o que contar|E1|37'],
+    ['E se sua cara mudasse de cor sempre que escondesse algo?', 'Agora está meio verde.', 'Passo a contar tudo|R1 E.5|42', 'Viro especialista em maquiagem|L.5 O-.5|58'],
+    ['E se você soubesse de uma surpresa boa e a pessoa perguntasse direto?', 'Ela está muito desconfiada.', 'Minto sem culpa|O.5 R.5|74', 'Mudo de assunto mal|L.5|26'],
+    ['E se alguém descobrisse sua senha e só deixasse um elogio?', 'Nada mais foi mexido.', 'Troco a senha e sorrio|E1|77', 'Quero saber quem foi|R1|23'],
+    ['E se cada segredo contado a você valesse um ano de amizade?', 'Quebrar a confiança zera a conta.', 'Sou um túmulo|O1 L-1|81', 'É responsabilidade demais|R-1 L.5|19'],
+    ['E se você tivesse que contar algo que ninguém sabe para salvar uma amizade?', 'Seu amigo acha que você esconde dele.', 'Conto|E-1 R1|80', 'Prefiro perder a discussão|L.5 R-1|20'],
+    ['E se um estranho adivinhasse seu segredo só de olhar para você?', 'Ele pisca e segue andando.', 'Corro atrás dele|R1|36', 'Finjo que não entendi|R-1|64'],
+    ['E se seus pais confessassem que também não sabiam o que estavam fazendo?', 'Eles disseram isso rindo.', 'Sinto um alívio|E-1 L.5|67', 'Eu já desconfiava|E1|33'],
+    ['E se todo elogio que você guardou para si chegasse agora a quem merecia?', 'São centenas de mensagens.', 'Que bom|O1 E-1|89', 'Que vergonha|R-1|11'],
+    ['E se você pudesse saber quem gostou de você em segredo?', 'A lista tem três nomes.', 'Leio os três|R1|68', 'Rasgo a lista|L.5 R-1|32'],
+    ['E se seu gesto secreto de bondade fosse descoberto e atribuído a outro?', 'O outro aceitou os parabéns.', 'Deixo assim|O1|56', 'Conto a verdade|E.5 O-1|44'],
+    ['E se uma parede da sua casa repetisse as conversas de antigos moradores?', 'Só depois da meia-noite.', 'Encosto o ouvido|R1|72', 'Ponho um armário na frente|R-1 E.5|28'],
+    ['E se você tivesse prometido nunca contar algo que hoje ninguém mais liga?', 'A pessoa já nem lembra.', 'Promessa é promessa|L-1 O.5|62', 'Já posso contar|L1 E.5|38'],
+    ['E se contar a verdade custasse o emprego, mas limpasse o nome de um colega?', 'Ele foi demitido ontem no lugar de outro.', 'Conto|O1 R1|53', 'Ajudo ele de outro jeito|E.5 R-.5|47'],
+    ['E se você tivesse uma chave que abre a gaveta trancada de qualquer pessoa?', 'Uma gaveta por ano.', 'Uso todo ano|R1 O-1|27', 'Jogo a chave fora|O1|73'],
+    ['E se uma vela só se apagasse quando você dissesse o que realmente quer?', 'Ela está acesa há três dias.', 'Digo em voz alta|R1 E-1|60', 'Compro cortinas grossas|R-1 L.5|40'],
+    ['E se todos esquecessem seu maior erro, menos você?', 'O mundo inteiro seguiu em frente.', 'Me perdoo também|E-1 L1|64', 'Continuo lembrando|E1 L-1|36'],
+  ]],
+  ['alavanca', 'ala', 51, [
+    ['E se fosse preciso escolher entre salvar dez pessoas hoje ou cem amanhã?', 'O mesmo remédio serve para os dois casos. As cem ainda não ficaram doentes.', 'As dez de hoje|E-1|57', 'As cem de amanhã|E1|43'],
+    ['E se seu cônjuge e seu filho estivessem em trilhos diferentes?', 'Seu cônjuge grita para você salvar a criança.', 'Salvo meu filho|E-1 O.5|95', 'Salvo meu cônjuge|E-1|5'],
+    ['E se o bonde estivesse vazio e indo na direção de um hospital vazio?', 'No outro trilho há uma única pessoa dormindo.', 'Deixo bater no hospital|O1|96', 'Puxo a alavanca|E1 O-1|4'],
+    ['E se cinco pessoas mais velhas pedissem para você salvar um jovem no lugar delas?', 'O bonde vai na direção delas.', 'Respeito o pedido|O.5 L-.5|51', 'Salvo as cinco mesmo assim|E1 L.5|49'],
+    ['E se você só soubesse o nome de uma das seis pessoas nos trilhos?', 'Ela acabou de se apresentar, sozinha no outro trilho.', 'Salvo as cinco sem nome|E1|70', 'Salvo quem me disse o nome|E-1|30'],
+    ['E se salvar um grupo de reféns exigisse libertar alguém perigoso?', 'São vinte reféns. Ele promete sumir.', 'Liberto e salvo os vinte|O1 R1|69', 'Não negocio|E1 L-1|31'],
+    ['E se a corda segurasse você e seu parceiro, mas só aguentasse um?', 'Ele está pendurado embaixo e pede para você cortar.', 'Corto a corda|E1 R-.5|29', 'Seguro até o fim|E-1 R1|71'],
+    ['E se seu avô estivesse sozinho num trilho e um ônibus escolar no outro?', 'O bonde vai na direção do ônibus. Seu avô acena para você.', 'Salvo o ônibus|E1 O1|73', 'Salvo meu avô|E-1 O-.5|27'],
+    ['E se puxar a alavanca salvasse cinco e fizesse você esquecer quem ama?', 'As pessoas que você ama continuam lembrando de você.', 'Salvo as cinco|O1 R1|40', 'Não consigo|E-1 O-1|60'],
+    ['E se você chegasse à alavanca e alguém já estivesse segurando?', 'Essa pessoa treme e pede que você decida.', 'Assumo a alavanca|R1 O.5|65', 'Decidimos juntos|O1 L-.5|35'],
+    ['E se o bonde pudesse ser parado com o carro da sua família?', 'Ninguém está dentro. É tudo o que vocês têm.', 'Jogo o carro no trilho|O1|94', 'Procuro outro jeito|R-1 E.5|6'],
+    ['E se um lado tivesse cinco cientistas e o outro, cinco artistas?', 'O bonde vai na direção dos artistas.', 'Salvo os artistas|E-1 L.5|34', 'Salvo os cientistas|E1|66'],
+    ['E se só coubesse mais uma pessoa no abrigo e chegassem um médico e uma grávida?', 'A tempestade começa em um minuto.', 'A grávida|E-1 O.5|75', 'O médico|E1|25'],
+    ['E se seu melhor amigo tivesse causado o acidente e estivesse sozinho no outro trilho?', 'Foi um descuido. As cinco pessoas não têm culpa.', 'Salvo as cinco|E1 L-.5|49', 'Salvo meu amigo|E-1|51'],
+    ['E se você pudesse salvar sua mãe, mas ela nunca mais perdoasse você?', 'As cinco pessoas do outro trilho morreriam.', 'Salvo ela mesmo assim|E-1|77', 'Salvo as cinco|E1 O1|23'],
+    ['E se cada segundo de dúvida colocasse mais uma pessoa no trilho?', 'Já são sete. No outro trilho há uma.', 'Puxo agora|E1 R1|84', 'Travo|R-1 E-1|16'],
+    ['E se a pessoa sozinha no trilho fosse uma cópia exata de você?', 'Ela tem suas memórias e está com medo.', 'Salvo as cinco|E1 O1|60', 'Salvo minha cópia|O-1|40'],
+    ['E se você tivesse que escolher entre salvar uma vida e manter mil lembranças vivas?', 'Um arquivo com a memória de um povo inteiro está pegando fogo.', 'A vida|E-1|90', 'O arquivo|E1|10'],
+    ['E se um médico tivesse dois pacientes, sua mãe e a mãe dele?', 'Há um único aparelho, e ele pergunta o que você faria.', 'Peço pela minha|O-1 E-1|67', 'Peço um sorteio|O.5 E1|33'],
+    ['E se as cinco pessoas do trilho fossem seus piores inimigos?', 'No outro trilho está um gato.', 'Salvo os cinco|O1 E1|61', 'Salvo o gato|L1 E-1|39'],
+    ['E se você tivesse puxado a alavanca e depois descobrisse que o bonde ia parar sozinho?', 'A pessoa do outro trilho morreu.', 'Eu não tinha como saber|E1|64', 'Nunca me perdoaria|E-1|36'],
+    ['E se salvar uma cidade exigisse que uma pessoa ficasse para trás fechando a comporta?', 'Você sabe como fazer. Seu amigo também.', 'Eu fico|O1 R1|45', 'Tiramos na sorte|E1|55'],
+    ['E se um lado tivesse três crianças e o outro, a professora delas?', 'A professora grita: "salve as crianças!"', 'Salvo as crianças|O1 L-.5|93', 'Salvo a professora|L1 E-.5|7'],
+    ['E se você pudesse trocar a vida de um desconhecido por um ano a mais com quem perdeu?', 'Ninguém saberia. A pessoa estaria sorrindo na porta.', 'Não troco|O1 E1|79', 'Troco|E-1 O-1|21'],
+    ['E se a alavanca salvasse seu filho e prejudicasse o futuro de mil famílias?', 'Ninguém morre do outro lado, mas todos perdem a casa.', 'Salvo meu filho|E-1|97', 'Não puxo|E1 O.5|3'],
+    ['E se um piloto pudesse salvar o avião jogando fora a única carga de remédios?', 'Uma cidade espera por ela. São trinta passageiros.', 'Jogo a carga|E-.5 R-.5|80', 'Tento pousar com tudo|R1 O.5|20'],
+    ['E se a pessoa do outro trilho tivesse salvado sua vida no passado?', 'O bonde vai na direção de cinco desconhecidos.', 'Salvo quem me salvou|E-1 L-1|70', 'Salvo os cinco|E1 O.5|30'],
+    ['E se todos no trilho votassem em quem deve ser salvo?', 'São cinco votos contra um. Você segura a alavanca.', 'Sigo a votação|L-1 E1|62', 'Eu decido sozinho|L1 R1|38'],
+    ['E se você visse outra pessoa puxar a alavanca e matar alguém que você ama?', 'Ela salvou cinco vidas e chora ao seu lado.', 'Eu perdoaria um dia|O1 E.5|44', 'Eu nunca perdoaria|E-1|56'],
+    ['E se, no fim, alguém perguntasse se você faria tudo de novo?', 'Você está longe dos trilhos. Já se passaram dez anos.', 'Faria igual|L-1 E.5|58', 'Mudaria tudo|L1 E-.5|42'],
+  ]],
+]);
+
+DESAFIOS.push(...[
+  ['orbita', 'Em órbita', 'Aperte o cinto e leve um lanche.', ['esp7', 'esp8', 'esp6', 'esp23', 'esp30']],
+  ['sessao', 'Sessão da meia-noite', 'Pipoca e decisões difíceis.', ['cin1', 'cin7', 'cin11', 'cin27', 'cin30']],
+  ['prorrogacao', 'Prorrogação', 'O juiz está olhando para você.', ['jog1', 'jog4', 'jog10', 'jog22', 'jog28']],
+  ['cofre', 'Cofre aberto', 'Não conte para ninguém.', ['seg1', 'seg6', 'seg11', 'seg19', 'seg30']],
+  ['ultimobonde', 'O último bonde', 'Agora ficou mais difícil.', ['ala52', 'ala57', 'ala60', 'ala71', 'ala80']],
+].map(([id, nome, txt, ids]) => ({ id, nome, txt, ids })));
+</script>
+<script>
 {
 /* ---------- utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1595,7 +1774,7 @@ const dayKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear
 const dayNum = k => { const [y, m, d] = k.split('-'); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
 const ico = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
 const I = { relogio: 'M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14M12 10.500V14l2.500 1.500M10 3h4M12 3v4', semrelogio: 'M8 8.300A7 7 0 0 0 17.800 18M10.500 7.200A7 7 0 0 1 18.800 15.500M10 3h4M12 3v4M4 4l16 17', star: CATS.fama[1], copy: 'M9 9h11v11H9zM5 15H4V4h11v1', porta: 'M6 21V10a6 6 0 0 1 12 0v11M3 21h18M14.5 14h.01', mapa: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', eu: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-9 16-9 16 0' };
-const catKeys = Object.keys(CATS), catCor = k => `var(--c${catKeys.indexOf(k) % 4})`, LETRA = 'ABCD';
+const catKeys = Object.keys(CATS), catCor = k => `var(--c${catKeys.indexOf(k) % 4})`, LETRA = 'ABCD', NOVOS = ['segredos', 'telas', 'jogos', 'espaco'];
 let tt; const toast = s => { $('#toast').textContent = s; clearTimeout(tt); tt = setTimeout(() => $('#toast').textContent = '', 3000); };
 const mistura = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
 
@@ -1721,7 +1900,7 @@ const T = {
     const d = D.ids.get(S.now);
     return d ? sala(d) : '<div class="in perg" style="gap:18px"><h1>Você abriu todas as portas</h1><p class="ctx">Agora é a sua vez de inventar uma escolha impossível.</p><div class="row" style="justify-content:center"><a class="btn" href="#criar">Criar um dilema</a><a class="btn alt" href="#voce">Rever minhas escolhas</a></div></div>';
   },
-  explorar: () => pag(`<section><h1>Escolha um assunto</h1><div class="tiles">${['alavanca', 'animais', 'festas', 'duelo', ...catKeys.filter(k => !['alavanca', 'animais', 'festas', 'duelo'].includes(k))].map(k => { const a = D.lista.filter(d => d.cat === k); return `<button class="tile" style="--c:${catCor(k)}" data-a="cat" data-k="${k}">${ico(CATS[k][1])}<span>${CATS[k][0]}</span><span class="barra" role="img" aria-label="${a.filter(d => minha(d.id)).length} de ${a.length} respondidos"><i style="width:${a.filter(d => minha(d.id)).length * 100 / a.length}%"></i></span></button>`; }).join('')}<button class="tile larga" style="--c:#fff7f2" data-a="surpresa">${ico('M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.500 4-3.200M13.500 9.500C14.500 8 15.500 7 17 7h3M17.500 4l3 3-3 3M17.500 14l3 3-3 3')}<span>Me surpreenda</span><span style="font-size:15px;font-weight:400">10 ao acaso</span></button></div></section>
+  explorar: () => pag(`<section><h1>Escolha um assunto</h1><div class="tiles">${['alavanca', ...NOVOS, 'animais', 'festas', 'duelo', ...catKeys.filter(k => !['alavanca', ...NOVOS, 'animais', 'festas', 'duelo'].includes(k))].map(k => { const a = D.lista.filter(d => d.cat === k); return `<button class="tile" style="--c:${catCor(k)}" data-a="cat" data-k="${k}">${ico(CATS[k][1])}<span>${CATS[k][0]}</span><span class="barra" role="img" aria-label="${a.filter(d => minha(d.id)).length} de ${a.length} respondidos"><i style="width:${a.filter(d => minha(d.id)).length * 100 / a.length}%"></i></span></button>`; }).join('')}<button class="tile larga" style="--c:#fff7f2" data-a="surpresa">${ico('M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.500 4-3.200M13.500 9.500C14.500 8 15.500 7 17 7h3M17.500 4l3 3-3 3M17.500 14l3 3-3 3')}<span>Me surpreenda</span><span style="font-size:15px;font-weight:400">10 ao acaso</span></button></div></section>
     <section><h2>Desafios de cinco portas</h2><ul class="list">${DESAFIOS.map((x, i) => { const f = x.ids.filter(minha).length; return `<li><button class="it" data-a="desafio" data-id="${x.id}"><span class="dot" style="--c:var(--c${i % 4})">${f === 5 ? ico('M5 13l4 4L19 7') : ''}</span><span><h3>${x.nome}</h3><small>${x.txt}</small></span><span class="pts" role="img" aria-label="${f} de 5">${x.ids.map((_, j) => `<i class="${j < f ? 'ok' : ''}"></i>`).join('')}</span></button></li>`; }).join('')}</ul></section>
     <section><h2>Tem um dilema na cabeça?</h2><p style="margin-top:16px"><a class="btn" href="#criar">Criar o meu</a></p></section>`),
   voce() {
@@ -1729,7 +1908,8 @@ const T = {
     const L = { hist: [D.resp.map(k => D.ids.get(k)), 'Suas escolhas vão aparecer aqui.'], fav: [D.lista.filter(d => favs()[d.id]), 'Toque na estrela de um dilema para guardá-lo aqui.'], meus: [D.lista.filter(d => d.meu), 'Você ainda não criou nenhum dilema.'] }[S.aba];
     return pag(`<section><h1>${p.nome}</h1><p class="soft" style="margin-top:10px;max-width:46ch">${p.txt}</p>${p.eixos.map(e => `<div class="axis"><p><span>${e.a}</span><span>${e.b}</span></p><div role="img" aria-label="${e.frase}"><i style="left:${6 + (e.v + 1) * 44}%"></i></div></div>`).join('')}</section>
       ${D.resp.length ? `<section class="nums"><div><b>${pct}%</b>igual à maioria</div><div><b>${D.resp.length}</b>${D.resp.length === 1 ? 'porta aberta' : 'portas abertas'}</div><button data-a="conq"><b>${c.filter(x => x.ok).length} de ${c.length}</b><u>conquistas</u></button></section>` : ''}
-      <section><div class="seg">${[['hist', 'Histórico'], ['fav', 'Favoritos'], ['meus', 'Criados']].map(([k, t]) => `<button data-a="aba" data-k="${k}" aria-pressed="${S.aba === k}">${t}</button>`).join('')}</div>${L[0].length ? `<ul class="list">${(S.tudo ? L[0] : L[0].slice(0, 6)).map(item).join('')}</ul>${L[0].length > 6 && !S.tudo ? '<p style="margin-top:10px"><button class="lnk" data-a="tudo">Ver todos</button></p>' : ''}` : `<p class="soft" style="margin-top:18px">${L[1]}</p>`}${S.aba === 'hist' && D.resp.length ? '<p style="margin-top:20px"><button class="lnk" data-a="zerar">Recomeçar do zero</button></p>' : ''}</section>`);
+      <section><div class="seg">${[['hist', 'Histórico'], ['fav', 'Favoritos'], ['meus', 'Criados']].map(([k, t]) => `<button data-a="aba" data-k="${k}" aria-pressed="${S.aba === k}">${t}</button>`).join('')}</div>${L[0].length ? `<ul class="list">${(S.tudo ? L[0] : L[0].slice(0, 6)).map(item).join('')}</ul>${L[0].length > 6 && !S.tudo ? '<p style="margin-top:10px"><button class="lnk" data-a="tudo">Ver todos</button></p>' : ''}` : `<p class="soft" style="margin-top:18px">${L[1]}</p>`}</section>
+      <section><h2>Seu progresso</h2><p class="soft" style="margin-top:8px;max-width:46ch">${window.claude?.use ? 'Leve suas respostas para outro lugar.' : 'Suas respostas ficam só neste aparelho. Guarde uma cópia para não perder nem repetir dilemas.'}</p><div class="row" style="margin-top:16px"><button class="btn" data-a="salvar">Salvar</button><button class="btn alt" data-a="recuperar">Recuperar</button></div><p class="soft" style="margin-top:12px;font-size:15px">${ultimoSave()}</p>${D.resp.length ? '<p style="margin-top:8px"><button class="lnk" data-a="zerar">Recomeçar do zero</button></p>' : ''}</section>`);
   },
   criar() {
     const r = S.draft || (S.draft = { q: '', ctx: '', cat: 'impossivel', o: ['', ''] });
@@ -1752,6 +1932,42 @@ function perfil() {
   const top = [...eixos].sort((a, b) => Math.abs(b.v) - Math.abs(a.v))[0], [nome, txt] = top && Math.abs(top.v) >= .15 ? N[top.x][+(top.v > 0)] : ['Equilibrista', 'Você muda de lado conforme a situação.'];
   return { eixos, nome, txt: txt + ' É só uma brincadeira, não uma avaliação psicológica.' };
 }
+
+/* ---------- save ----------
+   O save é um texto: ESE1.<dados em base64>.<conferência>. As respostas vão agrupadas por tema ("imp": "0.12" = porta 1 no imp1, nada no imp2, porta 2 no imp3...),
+   então o código continua curto mesmo com milhares de respostas. */
+const soma = t => { let h = 5381; for (let i = 0; i < t.length; i++) h = (h * 33 ^ t.charCodeAt(i)) >>> 0; return h.toString(36); };
+function geraSave() {
+  const a = {}, x = {}, its = mineD.data().items || {}, c = {};
+  for (const k of D.resp) { const m = /^([a-z]{3})(\d+)$/.exec(k); if (!m) { x[k] = minha(k).c; continue; } const v = a[m[1]] ||= []; v[m[2] - 1] = minha(k).c; }
+  for (const k in a) a[k] = Array.from(a[k], v => v ?? '.').join('');
+  for (const k in its) if (its[k]) c[k] = its[k];
+  const o = { a, x, r: D.resp.slice(0, 40).map(k => [k, Math.round(minha(k).t / 6e4)]), d: Object.keys(D.days), f: Object.keys(favs()).filter(k => favs()[k]), c, t: comTempo() ? 1 : 0 };
+  const b = new TextEncoder().encode(JSON.stringify(o)); let s = ''; for (const n of b) s += String.fromCharCode(n);
+  const t = btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); return 'ESE1.' + t + '.' + soma(t);
+}
+function leSave(txt) { // nada entra sem conferir: o código pode ter sido cortado ou alterado
+  const m = /ESE1\.([\w-]+)\.([a-z0-9]+)/.exec(String(txt).replace(/\s+/g, '')); if (!m || soma(m[1]) !== m[2]) return null;
+  let o; try { o = JSON.parse(new TextDecoder().decode(Uint8Array.from(atob(m[1].replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)))); } catch { return null; }
+  if (!isObj(o)) return null;
+  const items = {}, ans = {}, tempos = new Map(Array.isArray(o.r) ? o.r.filter(Array.isArray) : []), portas = k => D.ids.get(k)?.o.length || (Object.hasOwn(items, k) ? items[k].o.length : 0);
+  for (const [k, v] of Object.entries(isObj(o.c) ? o.c : {})) if (/^c-[a-z0-9]{4,14}$/.test(k) && isObj(v) && typeof v.q === 'string' && Array.isArray(v.o) && v.o.length > 1 && v.o.length < 5 && v.o.every(z => typeof z === 'string')) {
+    items[k] = { q: v.q.slice(0, 170), ctx: String(v.ctx || '').slice(0, 240), cat: Object.hasOwn(CATS, v.cat) ? v.cat : 'absurdo', o: v.o.map(z => z.slice(0, 70)), t: +v.t || 0 };
+    if (Array.isArray(v.est) && v.est.length === v.o.length && v.est.every(n => Number.isInteger(n) && n >= 0 && n <= 100)) items[k].est = v.est; }
+  const entra = (k, c) => { if (Number.isInteger(c) && c >= 0 && c < portas(k)) ans[k] = { c, t: tempos.get(k) > 0 ? tempos.get(k) * 6e4 : 1 }; };
+  for (const [g, v] of Object.entries(isObj(o.a) ? o.a : {})) if (/^[a-z]{3}$/.test(g) && typeof v === 'string') [...v].forEach((n, i) => /\d/.test(n) && entra(g + (i + 1), +n));
+  for (const [k, v] of Object.entries(isObj(o.x) ? o.x : {})) if (/^c-[a-z0-9]{4,14}$/.test(k)) entra(k, v);
+  return { ans, items, days: Object.fromEntries((Array.isArray(o.d) ? o.d : []).filter(k => /^\d{4}-\d\d-\d\d$/.test(k)).map(k => [k, 1])), fav: Object.fromEntries((Array.isArray(o.f) ? o.f : []).filter(k => typeof k === 'string' && portas(k)).map(k => [k, true])), tempo: o.t !== 0 };
+}
+function aplicaSave(v) { // só acrescenta: o que já está neste aparelho fica como está
+  const so = (novo, atual) => Object.fromEntries(Object.entries(novo).filter(([k]) => !atual[k]));
+  const items = so(v.items, mineD.data().items || {}), fav = so(v.fav, favs()), ans = so(v.ans, D.answers), vazio = !D.resp.length;
+  if (Object.keys(items).length) mineD.patch({ items });
+  priv.patch(vazio ? { fav, tempo: v.tempo } : { fav }); me.patch({ answers: ans, days: v.days });
+  return Object.keys(ans).length;
+}
+const marcaSave = () => { try { localStorage['ese1.save'] = JSON.stringify([Date.now(), D.resp.length]); } catch {} changed(); };
+function ultimoSave() { try { const [t, n] = JSON.parse(localStorage['ese1.save']); return `Último save: ${new Date(t).toLocaleDateString('pt-BR')}, com ${n} ${n === 1 ? 'resposta' : 'respostas'}.`; } catch { return 'Você ainda não salvou.'; } }
 
 /* ---------- navegação ---------- */
 const TABS = [['jogar', 'Jogar', I.porta], ['explorar', 'Assuntos', I.mapa], ['voce', 'Você', I.eu]];
@@ -1806,12 +2022,30 @@ const A = {
   aba(b) { S.aba = b.dataset.k; S.tudo = false; changed(); }, tudo() { S.tudo = true; changed(); },
   conq() { const n = nivel(), px = NIVEIS[n + 1]; dialogo(`<h2>${NIVEIS[n][1]}</h2><p class="soft">${px ? `Faltam ${px[0] - pontos()} pontos para ${px[1]}.` : 'Você chegou ao último nível.'}</p><ul class="list">${conquistas().map(c => `<li class="it"><span class="dot" style="--c:${c.ok ? 'var(--c2)' : 'var(--line)'}">${c.ok ? ico('M5 13l4 4L19 7') : ''}</span><span><h3>${c.nome}</h3><small>${c.txt}</small></span></li>`).join('')}</ul>${fechar}`); },
   maisop() { S.draft.o.push(''); tela(); $('#co2').focus(); }, menosop() { S.draft.o.pop(); tela(); },
-  zerar() { dialogo('<h2>Recomeçar do zero?</h2><p>Suas respostas e seus pontos são apagados. Não dá para desfazer. Favoritos e dilemas criados continuam.</p><p class="row" style="margin-top:20px"><button class="btn" data-a="zerarS">Apagar</button><button class="btn alt" data-a="fechar">Cancelar</button></p>'); },
+  salvar() {
+    if (!D.resp.length && !D.lista.some(d => d.meu)) return toast('Responda um dilema primeiro.');
+    dialogo(`<h2>Salvar progresso</h2><p>Copie o código e guarde nas Notas ou mande para você mesmo. Ele tem todas as suas ${D.resp.length} respostas, favoritos e dilemas criados.</p><div class="f"><textarea id="cs" readonly rows="4" aria-label="Código do save" style="font-size:16px;word-break:break-all">${geraSave()}</textarea></div><p class="row" style="margin-top:18px"><button class="btn" data-a="copiaSave">Copiar código</button>${window.claude?.use ? '' : '<button class="btn alt" data-a="arqSave">Salvar arquivo</button>'}<button class="lnk" data-a="fechar">Fechar</button></p>`);
+  },
+  async copiaSave() { const t = $('#cs').value; try { await navigator.clipboard.writeText(t); marcaSave(); $('#dlg').close(); toast('Código copiado. Agora cole num lugar seguro.'); } catch { $('#cs').select(); toast('Segure o código e toque em Copiar.'); } },
+  async arqSave() {
+    const nome = 'e-se-save-' + dayKey() + '.txt', f = new File([$('#cs').value], nome, { type: 'text/plain' });
+    if (matchMedia('(pointer:coarse)').matches && navigator.canShare?.({ files: [f] })) { try { await navigator.share({ files: [f] }); } catch { return; } }
+    else { const a = document.createElement('a'); a.href = URL.createObjectURL(f); a.download = nome; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); }
+    marcaSave(); $('#dlg').close(); toast('Save guardado');
+  },
+  recuperar() { dialogo('<h2>Recuperar progresso</h2><p>Cole o código do seu save. As respostas daqui continuam, e só entram as que faltam.</p><div class="f"><textarea id="cr" rows="4" aria-label="Código do save" placeholder="ESE1…" style="font-size:16px;word-break:break-all" autocapitalize="off" autocorrect="off" spellcheck="false"></textarea></div><div class="f"><label for="ca">Ou escolha o arquivo</label><input type="file" id="ca" accept=".txt,text/plain" style="padding-block:13px;font-size:16px"></div><p class="row" style="margin-top:18px"><button class="btn" data-a="aplica">Recuperar</button><button class="lnk" data-a="fechar">Cancelar</button></p>'); },
+  aplica() {
+    const t = $('#cr').value.trim(); if (!t) return toast('Cole o código primeiro.');
+    const v = leSave(t); if (!v) return toast('Este código está incompleto ou não é do jogo.');
+    const n = aplicaSave(v); $('#dlg').close(); tela(); toast(n ? `${n} ${n === 1 ? 'resposta recuperada' : 'respostas recuperadas'}` : 'Você já tinha todas estas respostas.');
+  },
+  zerar() { dialogo('<h2>Recomeçar do zero?</h2><p>Suas respostas e seus pontos são apagados. Se quiser voltar atrás depois, salve antes. Favoritos e dilemas criados continuam.</p><p class="row" style="margin-top:20px"><button class="btn" data-a="zerarS">Apagar</button><button class="btn alt" data-a="fechar">Cancelar</button></p>'); },
   zerarS() { const n = o => Object.fromEntries(Object.keys(o).map(k => [k, null])), r = me.data(); me.patch({ answers: n(r.answers || {}), days: n(r.days || {}) }); $('#dlg').close(); toast('Tudo pronto para recomeçar'); },
   fechar() { $('#dlg').close(); },
 };
 document.addEventListener('click', e => { const b = e.target.closest('[data-a]'); if (b) A[b.dataset.a]?.(b); else if (e.target.closest('#dlg a.it')) $('#dlg').close(); });
 document.addEventListener('input', e => { const i = e.target.id, r = S.draft, v = e.target.value; if (!r) return; if (i === 'cq') r.q = v; if (i === 'cctx') r.ctx = v; if (i === 'ccat') r.cat = v; if (/^co\d$/.test(i)) r.o[+i[2]] = v; });
+document.addEventListener('change', async e => { if (e.target.id === 'ca' && e.target.files[0]) { if (e.target.files[0].size > 2e6) return toast('Este arquivo não é um save.'); $('#cr').value = await e.target.files[0].text(); } });
 document.addEventListener('submit', e => { e.preventDefault(); const r = S.draft, q0 = r.q.trim().replace(/^e se[\s….]*/i, ''), o = r.o.map(s => s.trim()).filter(Boolean);
   if (q0.length < 8) return toast('Conte um pouco mais da situação.'); if (o.length < 2) return toast('Preencha duas portas.'); if (new Set(o.map(s => s.toLowerCase())).size < o.length) return toast('Duas portas estão iguais.');
   const id = 'c-' + Math.random().toString(36).slice(2, 11).padEnd(6, '0'); mineD.patch({ items: { [id]: { q: 'E se ' + q0 + (/[?!.]$/.test(q0) ? '' : '?'), ctx: r.ctx.trim(), cat: r.cat, o, t: Date.now() } } }); S.draft = null; S.fila = null; S.fim = false; S.now = id; vai('jogar'); estimar(id); });
@@ -1836,6 +2070,7 @@ async function conectar() {
   const tenta = async (r, p) => { for (let i = 0; i < 6; i++) try { return await r.connect(db.doc(p)); } catch { await new Promise(f => setTimeout(f, 1500 * (i + 1))); } S.falha = true; rede(); };
   tenta(me, 'people/' + id); tenta(mineD, 'community/' + id); tenta(priv, 'data/users/' + id + '/prefs');
 }
+try { if (!window.claude?.use) navigator.storage?.persist?.().catch(() => {}); } catch {}
 function start(h) { for (const k of ['draft', 'fila', 'fim', 'now', 'aba']) if (h?.[k]) S[k] = h[k]; calc(); tela(); conectar().catch(() => {}); }
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ draft: S.draft, fila: S.fila, fim: S.fim, now: S.now, aba: S.aba }));
 if (hot?.ready) hot.ready(start); else start(hot?.data);
