@@ -78,6 +78,10 @@ nav a[aria-current]{background:#ffb5cf;color:var(--wine)}
 .pe{background:var(--floor);text-align:center;position:relative;z-index:2;padding-block:4px 14px;min-height:122px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px}
 .pe .big{font-weight:800;font-size:clamp(21px,2.6vw,27px);line-height:1.15;text-wrap:balance}.pe .row{justify-content:center}
 @media(max-height:700px){.perg{gap:6px;padding-block:0 14px}.perg h1{font-size:clamp(23px,3.6vw,34px)}.perg .ctx{font-size:16px;line-height:1.35}.pe{min-height:104px;gap:6px;padding-block:2px 8px}.txt{margin-top:8px}}
+.tempo{display:grid;justify-items:center;gap:8px;width:min(300px,76vw)}.tempo b{font-weight:900;font-size:40px;line-height:1;font-variant-numeric:tabular-nums}.tempo b.ler{font-weight:600;font-size:18px;line-height:40px;color:var(--soft)}.tempo div{width:100%;height:12px;border-radius:12px;background:var(--line);overflow:hidden}.tempo i{display:block;height:100%;width:100%;border-radius:12px;background:var(--c1)}
+.tempo.fim b{color:var(--hot);animation:pulsa .5s infinite alternate}.tempo.fim i{background:var(--c0)}@keyframes pulsa{to{transform:scale(1.18)}}
+@media(max-width:380px){.pe .btn{padding-inline:17px;font-size:16px}.pe .lnk{font-size:15px;padding-inline:2px}.pe .row{gap:8px 10px}}
+.fechada .portas{opacity:.45}.fechada .porta{cursor:default}
 .pop{animation:sobe .45s .25s both}
 .prog{display:flex;gap:4px;width:min(300px,72vw)}.prog i{flex:1;height:7px;border-radius:9px;background:var(--line)}.prog i.ok{background:var(--ink)}
 
@@ -1590,7 +1594,7 @@ const merge = (a, b) => { const r = { ...(isObj(a) ? a : {}) }; for (const k in 
 const dayKey = (t = Date.now()) => { const d = new Date(t); return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); };
 const dayNum = k => { const [y, m, d] = k.split('-'); return Math.round(Date.UTC(y, m - 1, d) / 864e5); };
 const ico = d => `<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;
-const I = { star: CATS.fama[1], copy: 'M9 9h11v11H9zM5 15H4V4h11v1', porta: 'M6 21V10a6 6 0 0 1 12 0v11M3 21h18M14.5 14h.01', mapa: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', eu: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-9 16-9 16 0' };
+const I = { relogio: 'M12 7a7 7 0 1 0 0 14 7 7 0 0 0 0-14M12 10.500V14l2.500 1.500M10 3h4M12 3v4', semrelogio: 'M8 8.300A7 7 0 0 0 17.800 18M10.500 7.200A7 7 0 0 1 18.800 15.500M10 3h4M12 3v4M4 4l16 17', star: CATS.fama[1], copy: 'M9 9h11v11H9zM5 15H4V4h11v1', porta: 'M6 21V10a6 6 0 0 1 12 0v11M3 21h18M14.5 14h.01', mapa: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z', eu: 'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8M4 21c0-9 16-9 16 0' };
 const catKeys = Object.keys(CATS), catCor = k => `var(--c${catKeys.indexOf(k) % 4})`, LETRA = 'ABCD';
 let tt; const toast = s => { $('#toast').textContent = s; clearTimeout(tt); tt = setTimeout(() => $('#toast').textContent = '', 3000); };
 const mistura = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.random() * (i + 1) | 0; [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1663,19 +1667,46 @@ function sala(d) {
 function atualizaSala() {
   const q = $('.sala'), d = q && D.ids.get(q.dataset.id); if (!d) return;
   const m = minha(d.id), on = !!m && !q.dataset.mudar;
-  q.classList.toggle('done', on);
-  $$('.porta', q).forEach((b, i) => { b.classList.toggle('mine', on && m.c === i); b.setAttribute('aria-disabled', on); $('b', b).textContent = on && d.est ? d.est[i] + '%' : ''; });
+  if (on) delete q.dataset.fim;
+  q.classList.toggle('done', on); q.classList.toggle('fechada', !!q.dataset.fim);
+  $$('.porta', q).forEach((b, i) => { b.classList.toggle('mine', on && m.c === i); b.setAttribute('aria-disabled', on || !!q.dataset.fim); $('b', b).textContent = on && d.est ? d.est[i] + '%' : ''; });
   let h;
-  if (!on) h = `<p class="soft">${q.dataset.mudar ? 'Escolha outra porta' : 'Qual porta você abre?'}</p>`;
+  if (q.dataset.fim) h = '<p class="big">O tempo acabou!</p><div class="row"><button class="btn" data-a="denovo">Tentar de novo</button><button class="lnk" data-a="pular">Pular</button><button class="lnk" data-a="tempo">Sem tempo</button></div>';
+  else if (!on && comTempo() && !q.dataset.mudar) h = '<div class="tempo" role="timer" aria-live="off"><b></b><div><i></i></div></div>';
+  else if (!on) h = `<p class="soft">${q.dataset.mudar ? 'Escolha outra porta' : 'Qual porta você abre?'}</p>`;
   else {
     const p = d.est?.[m.c];
     const frase = !d.est ? (S.est.has(d.id) ? 'Calculando o que a maioria faria…' : 'Porta aberta!') : comMaioria(d) ? (p >= 75 ? 'Quase todo mundo faria igual a você.' : 'Você pensa como a maioria.') : p <= 15 ? 'Pouquíssima gente abriria essa porta.' : 'A maioria abriria outra porta.';
     h = `<p class="big">${frase}</p><div class="row"><button class="btn" data-a="prox">${S.fila ? (S.fila.i + 1 < S.fila.ids.length ? 'Próximo' : 'Terminar') : 'Próximo dilema'}</button><button class="lnk" data-a="mudar">Mudar</button>${d.est ? `<button class="lnk" data-a="fonte">Estimativa</button>` : S.est.has(d.id) || !window.claude?.use ? '' : '<button class="lnk" data-a="estimar">Estimar a maioria</button>'}</div>`;
   }
-  const pe = $('.pe', q); if (pe._h !== h) { pe._h = h; pe.innerHTML = h; pe.classList.remove('pop'); if (on) { void pe.offsetWidth; pe.classList.add('pop'); } }
+  const pe = $('.pe', q); if (pe._h !== h) { pe._h = h; pe.innerHTML = h; pe.classList.remove('pop'); if (on || q.dataset.fim) { void pe.offsetWidth; pe.classList.add('pop'); } }
+  mostraTempo();
 }
-function acoes() { const d = rota() === 'jogar' && $('.sala') && D.ids.get(S.now), h = d ? `<button class="icb" data-a="fav" aria-label="Favoritar" aria-pressed="${!!favs()[d.id]}">${ico(I.star)}</button><button class="icb" data-a="copiar" aria-label="Copiar dilema para compartilhar">${ico(I.copy)}</button>` : ''; const a = $('#acoes'); if (a._h !== h) { a._h = h; a.innerHTML = h; } }
-function sorteia() { const livres = D.lista.filter(d => !minha(d.id)); if (!livres.length) return null; return livres.some(d => d.id === doDia()) ? doDia() : mistura(livres.filter(d => d.id !== S.now))[0]?.id ?? livres[0].id; }
+/* ---------- tempo de 10 segundos ----------
+   Primeiro um tempinho para ler (conforme o tamanho do texto), depois a contagem. Para enquanto a página está escondida ou há uma janela aberta. */
+const SEG = 10, comTempo = () => priv.data().tempo !== false, pulou = new Set();
+let tq = null;
+function para() { clearInterval(tq?.int); tq = null; }
+function conta() {
+  para(); const q = $('.sala'), d = q && D.ids.get(q.dataset.id);
+  if (!d || !comTempo() || q.dataset.mudar || q.dataset.fim || q.classList.contains('done')) return;
+  const t = tq = { q, ler: Math.min(6500, Math.max(2500, (d.q + d.ctx + d.o.join('')).length * 32)), resta: SEG * 1000, ult: performance.now() };
+  t.int = setInterval(() => {
+    const agora = performance.now(), dt = agora - t.ult; t.ult = agora;
+    if (!q.isConnected || q.classList.contains('done')) return para();
+    if (document.hidden || $('#dlg').open || dt > 1500) return;
+    if (t.ler > 0) t.ler -= dt; else t.resta -= dt;
+    if (t.resta <= 0) { para(); q.dataset.fim = 1; return atualizaSala(); }
+    mostraTempo();
+  }, 100);
+  mostraTempo();
+}
+function mostraTempo() {
+  const e = $('.tempo'); if (!e || !tq) return; const ler = tq.ler > 0, n = ler ? 'Leia com calma' : String(Math.ceil(tq.resta / 1000)), b = $('b', e);
+  if (b.textContent !== n) b.textContent = n; b.classList.toggle('ler', ler); e.classList.toggle('fim', !ler && tq.resta <= 3000); $('i', e).style.width = tq.resta / SEG / 10 + '%';
+}
+function acoes() { const d = rota() === 'jogar' && $('.sala') && D.ids.get(S.now), h = d ? `<button class="icb" data-a="tempo" aria-label="Tempo de 10 segundos: ${comTempo() ? 'ligado' : 'desligado'}">${ico(comTempo() ? I.relogio : I.semrelogio)}</button><button class="icb" data-a="fav" aria-label="Favoritar" aria-pressed="${!!favs()[d.id]}">${ico(I.star)}</button><button class="icb" data-a="copiar" aria-label="Copiar dilema para compartilhar">${ico(I.copy)}</button>` : ''; const a = $('#acoes'); if (a._h !== h) { a._h = h; a.innerHTML = h; } }
+function sorteia() { const livres = D.lista.filter(d => !minha(d.id)); if (!livres.length) return null; return livres.some(d => d.id === doDia()) && !pulou.has(doDia()) ? doDia() : mistura(livres.filter(d => d.id !== S.now))[0]?.id ?? livres[0].id; }
 
 /* ---------- telas ---------- */
 const item = d => `<li><a class="it" href="#d-${d.id}"><span class="dot" style="--c:${catCor(d.cat)}">${ico(CATS[d.cat][1])}</span><span><h3>${esc(d.q)}</h3>${minha(d.id) ? `<small>${esc(d.o[minha(d.id).c])}</small>` : ''}</span></a></li>`;
@@ -1732,7 +1763,7 @@ function tela() {
   atual = rota(); html = T[atual](); $('#app').innerHTML = html;
   const d = $('.sala') && D.ids.get(S.now); document.documentElement.dataset.w = d ? catKeys.indexOf(d.cat) % 5 : 0;
   $('#nav').innerHTML = TABS.map(([k, n, i]) => `<a href="#${k}"${k === atual || (k === 'explorar' && atual === 'criar') ? ' aria-current="page"' : ''}>${ico(i)}${n}</a>`).join('');
-  atualizaSala(); acoes(); cabe(); scrollTo(0, 0);
+  atualizaSala(); acoes(); cabe(); conta(); scrollTo(0, 0);
 }
 function cabe() { // ajusta a altura das portas para tudo caber na tela sem rolar
   const q = $('.sala'); if (!q) return; q.style.removeProperty('--dh'); const h = $('.vao', q).offsetHeight, sobra = document.documentElement.scrollHeight - innerHeight;
@@ -1758,9 +1789,12 @@ async function estimar(id) {
   } catch { S.est.delete(id); toast('Não consegui estimar agora.'); atualizaSala(); }
 }
 const A = {
-  voto(b) { const q = b.closest('.sala'); if (q.classList.contains('done')) return; const id = q.dataset.id, n = nivel(); delete q.dataset.mudar; const p = { answers: { [id]: { c: +b.dataset.c, t: Date.now() } } }; if (id === doDia()) p.days = { [dayKey()]: 1 }; me.patch(p); atualizaSala(); if (nivel() > n) toast('Novo nível: ' + NIVEIS[nivel()][1]); },
+  voto(b) { const q = b.closest('.sala'); if (q.classList.contains('done') || q.dataset.fim) return; para(); const id = q.dataset.id, n = nivel(); delete q.dataset.mudar; const p = { answers: { [id]: { c: +b.dataset.c, t: Date.now() } } }; if (id === doDia()) p.days = { [dayKey()]: 1 }; me.patch(p); atualizaSala(); if (nivel() > n) toast('Novo nível: ' + NIVEIS[nivel()][1]); },
   mudar() { $('.sala').dataset.mudar = 1; atualizaSala(); },
   prox() { if (S.fila) { if (++S.fila.i >= S.fila.ids.length) S.fim = true; else S.now = S.fila.ids[S.fila.i]; } else S.now = sorteia(); if (location.hash.startsWith('#d-')) vai('jogar'); else tela(); },
+  tempo() { const v = !comTempo(), q = $('.sala'); priv.patch({ tempo: v }); if (q) { delete q.dataset.fim; atualizaSala(); acoes(); conta(); } toast(v ? 'Tempo de 10 segundos ligado' : 'Tempo desligado'); },
+  denovo() { delete $('.sala').dataset.fim; atualizaSala(); conta(); if (tq) tq.ler = 0; },
+  pular() { pulou.add(S.now); A.prox(); },
   livre() { S.fila = null; S.fim = false; S.now = sorteia(); tela(); },
   fav() { const v = !favs()[S.now]; priv.patch({ fav: { [S.now]: v } }); acoes(); toast(v ? 'Guardado nos favoritos' : 'Tirado dos favoritos'); },
   async copiar() { const d = D.ids.get(S.now), m = minha(d.id), t = d.q + (d.ctx ? '\n' + d.ctx : '') + '\n\n' + d.o.map((o, i) => `${LETRA[i]}) ${o}${m && d.est ? ` (${d.est[i]}%, estimativa)` : ''}`).join('\n') + (m ? `\n\nEu escolhi ${LETRA[m.c]}. E você?` : ''); try { await navigator.clipboard.writeText(t); toast('Dilema copiado'); } catch { dialogo(`<h2>Copie o texto</h2><div class="f"><textarea id="cp" readonly rows="7" aria-label="Texto para copiar">${esc(t)}</textarea></div>${fechar}`); $('#cp').select(); } },
