@@ -1523,6 +1523,64 @@ DESAFIOS.push(...[
 ].map(([id, nome, txt, ids]) => ({ id, nome, txt, ids })));
 </script>
 <script>
+// Tema "A alavanca": variações do dilema do bonde. Usa a função leva(), definida em mais3.js.
+// Acrescente sempre no fim, nunca no meio.
+CATS.alavanca = ['A alavanca', 'M4 20h16M7 20v-4h10v4M12 16 17 6M17 3.200a1.800 1.800 0 1 0 0 3.600 1.800 1.800 0 0 0 0-3.600'];
+leva([['alavanca', 'ala', 1, [
+  ['E se puxar a alavanca salvasse cinco pessoas, mas sua mãe morresse?', 'O bonde vai na direção das cinco. No outro trilho está só ela.', 'Puxo e salvo as cinco|E1 O1|14', 'Não puxo, salvo minha mãe|E-1 O-.5|86'],
+  ['E se cinco desconhecidos estivessem num trilho e seu melhor amigo no outro?', 'O bonde vai na direção dos cinco. Puxar a alavanca mata seu amigo.', 'Salvo os cinco|E1 O1|27', 'Salvo meu amigo|E-1 O-.5|73'],
+  ['E se fossem mil desconhecidos de um lado do trilho e sua mãe do outro?', 'O bonde vai na direção dos mil.', 'Salvo os mil|E1 O1|38', 'Salvo minha mãe|E-1 O-.5|62'],
+  ['E se para salvar cinco pessoas você tivesse que ficar no trilho?', 'Ninguém mais pode fazer isso no seu lugar.', 'Salvo as cinco|O1 R1|31', 'Me salvo|O-1 R-1|69'],
+  ['E se os cinco fossem criminosos perigosos e, no outro trilho, houvesse um inocente?', 'O bonde vai na direção dos cinco.', 'Salvo os cinco|E1 L-.5|15', 'Salvo o inocente|E-.5 O.5|85'],
+  ['E se de um lado houvesse um bebê e, do outro, cinco idosos?', 'O bonde vai na direção do bebê. Puxar leva aos idosos.', 'Salvo o bebê|E-1|66', 'Salvo os cinco idosos|E1|34'],
+  ['E se a única pessoa do outro trilho do bonde fosse quem vai descobrir a cura do câncer?', 'Do lado de cá há cinco pessoas comuns.', 'Salvo as cinco|E-.5 O.5|29', 'Salvo quem vai achar a cura|E1 O1|71'],
+  ['E se seu cachorro estivesse num trilho e um desconhecido no outro?', 'O bonde vai na direção do desconhecido.', 'Salvo o desconhecido|E1 O1|63', 'Salvo meu cachorro|E-1 O-.5|37'],
+  ['E se você tivesse que escolher entre sua mãe e seu pai?', 'Um em cada trilho. O bonde vai na direção do seu pai.', 'Puxo, salvo meu pai|E-.5|23', 'Não puxo, salvo minha mãe|E-1|77'],
+  ['E se sua mãe gritasse para você salvar as cinco pessoas?', 'Ela está no outro trilho e parece ter certeza.', 'Faço o que ela pede|O1 L-1|33', 'Salvo ela mesmo assim|E-1 L1|67'],
+  ['E se o amor da sua vida estivesse num trilho e cinco crianças no outro?', 'O bonde vai na direção das crianças.', 'Salvo as crianças|E1 O1|54', 'Salvo quem eu amo|E-1 O-.5|46'],
+  ['E se puxar a alavanca tivesse só metade da chance de funcionar?', 'Se falhar, morrem as cinco e também a pessoa do outro trilho.', 'Arrisco|R1|48', 'Não mexo|R-1|52'],
+  ['E se ninguém nunca fosse saber que você estava perto da alavanca?', 'Cinco pessoas de um lado, uma do outro.', 'Puxo mesmo assim|O1 E1|68', 'Vou embora calado|O-1 R-1|32'],
+  ['E se, depois de puxar, você fosse julgado por matar a pessoa do outro trilho?', 'As cinco salvas prometem defender você.', 'Puxo e encaro|O1 R1|55', 'Não puxo|R-1 O-.5|45'],
+  ['E se, em vez de uma alavanca, você tivesse que empurrar alguém?', 'O corpo da pessoa pararia o bonde e salvaria as cinco.', 'Empurro|E1 R.5|42', 'Não empurro|E-1 R-.5|58'],
+  ['E se a pessoa sozinha no trilho fosse quem mais fez mal a você?', 'Puxar salva cinco desconhecidos.', 'Puxo sem pensar|E-1 O.5|79', 'Puxo com peso na alma|E.5 O1|15', 'Não puxo|L.5 R-.5|6'],
+  ['E se os dois trilhos tivessem cinco pessoas, mas de um lado você conhecesse uma?', 'É só um colega de quem você gosta.', 'Salvo o lado do colega|E-1|88', 'Deixo o bonde seguir|E1 R-1|12'],
+  ['E se seu irmão estivesse na alavanca e você, sozinho no outro trilho?', 'Puxar salva cinco e mata você. Ele espera um sinal seu.', 'Faço sinal para puxar|O1 R1|39', 'Peço para ele não puxar|O-1|61'],
+  ['E se um trilho tivesse cinco pessoas de hoje e o outro, cem que ainda vão nascer?', 'O bonde vai na direção das cinco de hoje.', 'Salvo as cinco de hoje|E-1 L-.5|72', 'Salvo as cem do futuro|E1 O.5|28'],
+  ['E se você pudesse destruir a alavanca antes de ter que escolher?', 'O bonde segue sozinho e a decisão deixa de ser sua.', 'Destruo|R-1 L.5|35', 'Prefiro decidir|R1 E.5|65'],
+  ['E se seu filho estivesse num trilho e dez crianças no outro?', 'O bonde vai na direção das dez.', 'Salvo as dez crianças|E1 O1|11', 'Salvo meu filho|E-1 O-.5|89'],
+  ['E se um médico pudesse salvar cinco pacientes com os órgãos de uma pessoa saudável?', 'Ela só veio fazer um exame. A decisão é sua.', 'Salvo os cinco|E1|6', 'Deixo a pessoa ir|E-1 L.5|94'],
+  ['E se o barco afundasse a menos que uma pessoa saísse dele?', 'São seis a bordo e ninguém se oferece.', 'Eu saio|O1 R1|24', 'Fazemos um sorteio|E1|67', 'Escolho alguém|O-1|9'],
+  ['E se um incêndio deixasse você salvar sua avó ou três vizinhos?', 'Eles estão em lados opostos do prédio.', 'Minha avó|E-1 O-.5|71', 'Os três vizinhos|E1 O1|29'],
+  ['E se um avião sem controle fosse cair num estádio e só você pudesse desviá-lo?', 'Desviar salva o estádio, mas não os cem passageiros.', 'Desvio o avião|E1 R.5|74', 'Não toco em nada|R-1 E-.5|26'],
+  ['E se você só pudesse tirar uma pessoa do carro que está afundando?', 'No banco da frente está quem você ama. Atrás, uma criança que você não conhece.', 'Quem eu amo|E-1 O-.5|47', 'A criança|O1 E.5|53'],
+  ['E se salvar sua cidade significasse inundar uma vila de cinquenta pessoas?', 'A represa vai se romper. Só dá para escolher o lado.', 'Salvo a cidade|E1|78', 'Salvo a vila|E-1|22'],
+  ['E se cinco desconhecidos estivessem num trilho e cinco amigos seus no outro?', 'O bonde vai na direção dos seus amigos.', 'Puxo pelos meus amigos|E-1 O-.5|92', 'Não me meto|R-1 E.5|8'],
+  ['E se a pessoa do outro trilho tivesse só um mês de vida?', 'Puxar a alavanca salva cinco pessoas saudáveis.', 'Puxo|E1|83', 'Não puxo|E-1 R-.5|17'],
+  ['E se quem amarrou as cinco pessoas no trilho estivesse sozinho no outro?', 'Ele pede desculpas aos gritos.', 'Puxo a alavanca|E-.5 O.5|93', 'Não puxo|L.5 R-1|7'],
+  ['E se um submarino pudesse salvar dez pessoas fechando a porta de um marinheiro?', 'Ele está a trinta segundos de chegar.', 'Fecho a porta|E1|59', 'Espero por ele|R1 E-1|41'],
+  ['E se você só tivesse uma dose de antídoto para sua irmã e um grupo de quatro crianças?', 'Uma dose inteira salva sua irmã. Dividida, salva as quatro.', 'Minha irmã|E-1 O-.5|63', 'As quatro crianças|E1 O1|37'],
+  ['E se puxar a alavanca salvasse cinco pessoas e destruísse a única escola da cidade?', 'A escola está vazia.', 'Puxo|O1 E1|97', 'Não puxo|L-1|3'],
+  ['E se um desconhecido se oferecesse para ficar no trilho no lugar da sua mãe?', 'Ele diz que já viveu tudo o que queria.', 'Aceito a oferta|O-1 E-1|56', 'Recuso|O1 E.5|44'],
+  ['E se de um lado estivesse seu professor preferido e, do outro, três alunos dele?', 'O bonde vai na direção dos alunos.', 'Salvo os alunos|E1 O.5|81', 'Salvo o professor|E-1|19'],
+  ['E se salvar uma pessoa hoje fizesse cinco morrerem daqui a dez anos?', 'Ninguém sabe quem serão as cinco.', 'Salvo a de hoje|E-1|68', 'Penso nas cinco|E1|32'],
+  ['E se um bombeiro só pudesse salvar você ou as duas pessoas ao seu lado?', 'Ele espera sua resposta.', 'Salve as duas|O1 R1|43', 'Me salve|O-1|57'],
+  ['E se os cinco no trilho tivessem ignorado o aviso de perigo, e o outro não?', 'Quem está sozinho seguiu todas as regras.', 'Salvo os cinco|E.5 O.5|36', 'Salvo quem obedeceu|L-1|64'],
+  ['E se um presidente estivesse num trilho e cinco trabalhadores no outro?', 'O bonde vai na direção dos trabalhadores.', 'Salvo os trabalhadores|O1 L.5|84', 'Salvo o presidente|L-1|16'],
+  ['E se você pudesse salvar cinco pessoas, mas nunca mais andasse?', 'Elas nunca vão saber o que você perdeu.', 'Salvo as cinco|O1 R1|52', 'Não consigo|O-1 R-1|48'],
+  ['E se seu bebê chorasse no esconderijo e o barulho revelasse vinte pessoas?', 'Os perseguidores estão na rua. Você pode sair dali com ele.', 'Saio com o bebê|O1 R1|58', 'Fico e tento acalmar|E-1 R.5|42'],
+  ['E se dois irmãos gêmeos estivessem em trilhos diferentes e um deles fosse seu amigo?', 'O bonde vai na direção do seu amigo.', 'Puxo pelo meu amigo|E-1 O-.5|82', 'Não puxo|E1 R-1|18'],
+  ['E se um milhão de reais dependesse de você não puxar a alavanca?', 'Puxar salva cinco pessoas e não mata ninguém.', 'Puxo|O1|96', 'Fico com o dinheiro|O-1|4'],
+  ['E se o último casal de uma espécie estivesse num trilho e uma pessoa no outro?', 'O bonde vai na direção dos animais.', 'Salvo a pessoa|O1 L-.5|79', 'Salvo a espécie|E.5 L1|21'],
+  ['E se sua mãe estivesse na alavanca e tivesse que escolher entre você e cinco pessoas?', 'Ela olha para você e pergunta o que fazer.', 'Peço que salve as cinco|O1 R1|28', 'Peço que me salve|O-1 E-.5|34', 'Digo que a perdoo|E-1 O.5|38'],
+  ['E se cinco pessoas pudessem ser salvas por uma mentira que destruiria a vida de um inocente?', 'Ele iria preso por algo que não fez.', 'Minto|E1 R.5|44', 'Não minto|L-.5 E-.5|56'],
+  ['E se o robô da estação pudesse decidir por você no lugar da alavanca?', 'Ele sempre salva o maior número de pessoas.', 'Deixo o robô decidir|E1 R-1|45', 'Eu decido|L1 R1|55'],
+  ['E se quem você salvou no trilho perguntasse por que não salvou os outros cinco?', 'Era alguém da sua família.', 'Digo que foi por amor|E-1|78', 'Digo que não sei|R-1 L.5|22'],
+  ['E se você já tivesse puxado a alavanca uma vez e o bonde voltasse?', 'Agora são três de um lado e dois do outro. Ele vai na direção dos três.', 'Puxo de novo|E1 R.5|66', 'Não aguento mais|E-1 R-1|34'],
+  ['E se todos os seus familiares estivessem num trilho e uma cidade inteira no outro?', 'O bonde vai na direção da cidade.', 'Salvo a cidade|E1 O1|41', 'Salvo minha família|E-1 O-.5|59'],
+]]]);
+DESAFIOS.push({ id: 'sacrificio', nome: 'Um pelos outros', txt: 'Barco, incêndio, antídoto. Só um lado se salva.', ids: ['ala23', 'ala24', 'ala32', 'ala26', 'ala37'] }, { id: 'trilhos', nome: 'Mão na alavanca', txt: 'Cinco de um lado. Quem está do outro?', ids: ['ala1', 'ala4', 'ala9', 'ala10', 'ala18'] });
+</script>
+<script>
 {
 /* ---------- utilidades ---------- */
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -1632,7 +1690,7 @@ const T = {
     const d = D.ids.get(S.now);
     return d ? sala(d) : '<div class="in perg" style="gap:18px"><h1>Você abriu todas as portas</h1><p class="ctx">Agora é a sua vez de inventar uma escolha impossível.</p><div class="row" style="justify-content:center"><a class="btn" href="#criar">Criar um dilema</a><a class="btn alt" href="#voce">Rever minhas escolhas</a></div></div>';
   },
-  explorar: () => pag(`<section><h1>Escolha um assunto</h1><div class="tiles">${['animais', 'festas', 'duelo', ...catKeys.filter(k => !['animais', 'festas', 'duelo'].includes(k))].map(k => { const a = D.lista.filter(d => d.cat === k); return `<button class="tile" style="--c:${catCor(k)}" data-a="cat" data-k="${k}">${ico(CATS[k][1])}<span>${CATS[k][0]}</span><span class="barra" role="img" aria-label="${a.filter(d => minha(d.id)).length} de ${a.length} respondidos"><i style="width:${a.filter(d => minha(d.id)).length * 100 / a.length}%"></i></span></button>`; }).join('')}<button class="tile larga" style="--c:#fff7f2" data-a="surpresa">${ico('M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.500 4-3.200M13.500 9.500C14.500 8 15.500 7 17 7h3M17.500 4l3 3-3 3M17.500 14l3 3-3 3')}<span>Me surpreenda</span><span style="font-size:15px;font-weight:400">10 ao acaso</span></button></div></section>
+  explorar: () => pag(`<section><h1>Escolha um assunto</h1><div class="tiles">${['alavanca', 'animais', 'festas', 'duelo', ...catKeys.filter(k => !['alavanca', 'animais', 'festas', 'duelo'].includes(k))].map(k => { const a = D.lista.filter(d => d.cat === k); return `<button class="tile" style="--c:${catCor(k)}" data-a="cat" data-k="${k}">${ico(CATS[k][1])}<span>${CATS[k][0]}</span><span class="barra" role="img" aria-label="${a.filter(d => minha(d.id)).length} de ${a.length} respondidos"><i style="width:${a.filter(d => minha(d.id)).length * 100 / a.length}%"></i></span></button>`; }).join('')}<button class="tile larga" style="--c:#fff7f2" data-a="surpresa">${ico('M4 7h3c5 0 5 10 10 10h3M4 17h3c2 0 3-1.500 4-3.200M13.500 9.500C14.500 8 15.500 7 17 7h3M17.500 4l3 3-3 3M17.500 14l3 3-3 3')}<span>Me surpreenda</span><span style="font-size:15px;font-weight:400">10 ao acaso</span></button></div></section>
     <section><h2>Desafios de cinco portas</h2><ul class="list">${DESAFIOS.map((x, i) => { const f = x.ids.filter(minha).length; return `<li><button class="it" data-a="desafio" data-id="${x.id}"><span class="dot" style="--c:var(--c${i % 4})">${f === 5 ? ico('M5 13l4 4L19 7') : ''}</span><span><h3>${x.nome}</h3><small>${x.txt}</small></span><span class="pts" role="img" aria-label="${f} de 5">${x.ids.map((_, j) => `<i class="${j < f ? 'ok' : ''}"></i>`).join('')}</span></button></li>`; }).join('')}</ul></section>
     <section><h2>Tem um dilema na cabeça?</h2><p style="margin-top:16px"><a class="btn" href="#criar">Criar o meu</a></p></section>`),
   voce() {
@@ -1709,7 +1767,7 @@ const A = {
   fonte() { const d = D.ids.get(S.now), f = FONTES[d.id]; dialogo(`<h2>De onde vêm os números</h2><p>${d.meu ? 'O Claude estimou como a maioria das pessoas responderia ao seu dilema.' : 'São uma estimativa do Claude de como a maioria das pessoas responderia. Não são votos.'}</p>${f ? `<p>${f[0]} <a href="${f[1]}" target="_blank" rel="noopener">Ver a fonte</a></p>` : '<p>Para este dilema não há uma pesquisa por trás, então leve como palpite.</p>'}${fechar}`); },
   estimar() { estimar(S.now); },
   surpresa() { const l = D.lista.filter(d => !minha(d.id)); if (!l.length) return toast('Você já abriu todas as portas.'); comecar('Surpresa', mistura(l).slice(0, 10).map(d => d.id)); },
-  cat(b) { const k = b.dataset.k, a = D.lista.filter(d => d.cat === k), l = a.filter(d => !minha(d.id)); if (l.length) return comecar(CATS[k][0], mistura(l).slice(0, k === 'duelo' ? 20 : 10).map(d => d.id)); dialogo(`<h2>${CATS[k][0]}</h2><ul class="list">${a.map(item).join('')}</ul>${fechar}`); },
+  cat(b) { const k = b.dataset.k, a = D.lista.filter(d => d.cat === k), l = a.filter(d => !minha(d.id)); if (l.length) return comecar(CATS[k][0], mistura(l).slice(0, k === 'duelo' || k === 'alavanca' ? 20 : 10).map(d => d.id)); dialogo(`<h2>${CATS[k][0]}</h2><ul class="list">${a.map(item).join('')}</ul>${fechar}`); },
   desafio(b) { const x = DESAFIOS.find(x => x.id === b.dataset.id), l = x.ids.filter(k => !minha(k)); if (l.length) return comecar(x.nome, l); S.fila = { nome: x.nome, ids: x.ids, i: 5 }; S.fim = true; vai('jogar'); },
   aba(b) { S.aba = b.dataset.k; S.tudo = false; changed(); }, tudo() { S.tudo = true; changed(); },
   conq() { const n = nivel(), px = NIVEIS[n + 1]; dialogo(`<h2>${NIVEIS[n][1]}</h2><p class="soft">${px ? `Faltam ${px[0] - pontos()} pontos para ${px[1]}.` : 'Você chegou ao último nível.'}</p><ul class="list">${conquistas().map(c => `<li class="it"><span class="dot" style="--c:${c.ok ? 'var(--c2)' : 'var(--line)'}">${c.ok ? ico('M5 13l4 4L19 7') : ''}</span><span><h3>${c.nome}</h3><small>${c.txt}</small></span></li>`).join('')}</ul>${fechar}`); },
