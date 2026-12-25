@@ -2073,6 +2073,8 @@ async function conectar() {
 try { if (!window.claude?.use) navigator.storage?.persist?.().catch(() => {}); } catch {}
 function start(h) { for (const k of ['draft', 'fila', 'fim', 'now', 'aba']) if (h?.[k]) S[k] = h[k]; calc(); tela(); conectar().catch(() => {}); }
 const hot = window.claude?.hot; hot?.snapshot?.(() => ({ draft: S.draft, fila: S.fila, fim: S.fim, now: S.now, aba: S.aba }));
+// joga sem internet: guarda uma cópia do site no aparelho
+if ('serviceWorker' in navigator && /^http/.test(location.protocol)) navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(() => { try { if (!localStorage['ese1.off']) { localStorage['ese1.off'] = 1; toast('Pronto! Agora funciona sem internet.'); } } catch {} }).catch(() => {});
 if (hot?.ready) hot.ready(start); else start(hot?.data);
 }
 </script>
